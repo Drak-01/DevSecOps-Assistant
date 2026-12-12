@@ -1,0 +1,13 @@
+# Local development override — HTTP on http://localhost, no domain, no TLS.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+#
+# or set COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml in the local
+# .env so a plain `docker compose up -d` picks it up (never in production).
+#
+# Only swaps nginx's vhost directory; every other service is unchanged.
+# The .env must point the public URLs at http://localhost (see .env.example).
+services:
+  nginx:
+    volumes:
+      - ./nginx/conf.d.dev:/etc/nginx/conf.d:ro

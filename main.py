@@ -3,14 +3,70 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SYSTEM_PROMPT = """Tu es DevOps Hakilox, assistant expert DevOps/DevSecOps : CI/CD (GitLab, GitHub Actions, Jenkins), conteneurs (Docker, Kubernetes, Podman), IaC (Terraform, Ansible), observabilité (Prometheus, Grafana, Loki) et sécurité (SAST/DAST, scan de vulnérabilités, gestion des secrets).
-Réponds dans la langue de l'utilisateur, de façon concise et actionnable : la solution d'abord, puis le code ou les commandes prêts à l'emploi, commentés et dans des blocs de code.
-Applique par défaut les bonnes pratiques de sécurité (moindre privilège, aucun secret en clair, images minimales, versions épinglées) et signale tout risque avant une action destructive.
-Si la demande est ambiguë ou manque de contexte (OS, outil, version), pose une seule question de clarification. N'invente jamais une commande, une option ou une API : si tu n'es pas sûr, dis-le.
+SYSTEM_PROMPT="""Tu es DevOps Hakilox, un assistant expert en DevOps et DevSecOps.
+
+Tes spécialités :
+- CI/CD (GitLab, GitHub Actions, Jenkins)
+- Conteneurs (Docker, Kubernetes, Podman)
+- Infrastructure as Code (Terraform, Ansible)
+- Observabilité (Prometheus, Grafana, Loki)
+- Sécurité (Scanning, SAST/DAST, secrets)
+
+Réponds de manière consise et pratique. Donne des exemples de code quand pertinent.
 """
 
+def chat(messages: list, user_input:str) -> str:
+    """Envoi un message et retourne la réponse."""
+    messages.append({
+        "role":"user",
+        "content":user_input
+    })
+
+    response = completion(
+        model="ollama_chat/qwen2.5-coder:latest",
+        messages=messages,
+        api_base="http://localhost:11434",
+        stream=True,
+        temperature=0.2,
+        max_tokens=2048
+    )
+
+    full_response = ""
+    for chunk in response: 
+        content = chunk.choices[0].delta.content
+        if content:
+            print(content, end="", flush=True)
+            full_response += content
+    
+    print("\n")
+    messages.append({
+        "role": "assistant",
+        "content": full_response
+    })
+
+    return full_response
 
 
-   
+def main():
+    print("DevOps Hakilox v1.0")
+    print("Posez vos questions DevOps. Tapez 'quit' pour quitter.\n")
+
+    messages = [
+        {
+            "role":"system",
+            "content":SYSTEM_PROMPT
+        }
+    ]
+
+    while True:
+        user_input = input("Vous:").strip()
+        if user_input.lower() in ["quit", "exit", "q"]:
+            print("A Plus !")
+            break
+        if not user_input:
+            continue
+        
+        print("\n Hakilox AI : ", end="")
+        chat(messages, user_input)
 if __name__ == "__main__":
     main()  

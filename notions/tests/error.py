@@ -15,7 +15,7 @@ def ask_with_retry(question: str, max_retries: int = 3) -> str:
     for attempt in range(max_retries):
         try:
             response = completion(
-                model="gpt-4.1-mini",
+                model="ollama/*",
                 messages=[{"role": "user", "content": question}],
                 timeout=30
             )

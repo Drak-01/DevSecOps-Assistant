@@ -13,9 +13,17 @@ la Key (K) décrit ce que ce token offre, pour qu'on puisse le comparer à une Q
 la Value (V) contient l'information que ce token transmet quand on s'intéresse à lui.
 
 
+## LiteLLM Async : analyse DevOps en parallèle
+
+Lui apprendre à analyse plusieurs fichier en parallèle.
+
+- `completion` : 
+- `acompletion`: 
+- `asyncio.gathe()`:
 
 
 
+## Embeddings
 
-
+## cosinus
 
