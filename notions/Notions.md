@@ -25,5 +25,11 @@ Lui apprendre à analyse plusieurs fichier en parallèle.
 
 ## Embeddings
 
-## cosinus
+Un embedding est une représentation d'un texte (ou d'une image, d'un son) sous forme d'une liste de nombres, un vecteur, qui encode son sens : deux contenus de sens proche ont des vecteurs proches.
 
+## cosinus
+La similarité mesure à quel point deux éléments se ressemblent. Pour des embeddings, on utilise la similarité cosinus : le cosinus de l'angle entre les deux vecteurs.
+
+```bash
+cos(a, b) = (a · b) / (‖a‖ × ‖b‖)
+```

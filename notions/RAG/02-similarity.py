@@ -25,8 +25,22 @@ answer = embedding(
 )
 
 vectors = [item["embedding"] for item in answer.data]
+# chercher le doc le plus proche de la question
 
+question = "comment automatiser les déploiments ci/cd?"
 
+q_answer = embedding(
+    model="ollama/nomic-embed-text",
+    api_base="http://localhost:11434",
+    input=[question]
+)
+
+q_vector = q_answer.data[0]["embedding"]
+
+print(f"🔍 Question: {question}\n")
+for doc, vec in zip(docs, vectors):
+    score = cosine_similarity(q_vector, vec)
+    print(f"  [{score:.3f}] {doc}")
 
 
 
